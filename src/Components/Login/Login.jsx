@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { TbEye, TbEyeClosed } from "react-icons/tb";
+import { NavLink } from "react-router";
 
 const Login = () => {
 
@@ -46,8 +47,8 @@ const Login = () => {
 
         {/* Login Form */}
         <div className="p-10 sm:p-16 flex flex-col justify-center bg-white">
-          <h2 className="text-3xl font-extrabold text-gray-800 mb-8">
-            Log in to your account
+          <h2 className="text-4xl font-extrabold text-gray-800 mb-8">
+            <span className="text-green-700">Log in</span> to your account
           </h2>
 
           <form className="space-y-6">
@@ -56,28 +57,31 @@ const Login = () => {
               <input
                 type="email"
                 name="email"
+                id="email"
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="Email address"
-                className="peer w-full border-b-2 border-gray-300 placeholder-transparent focus:outline-none focus:border-blue-500 text-gray-900 py-3 px-1"
+                className="peer w-full border-b-2 border-gray-300 placeholder-transparent focus:outline-none focus:border-green-500 text-gray-900 py-3 px-1"
               />
               <label
                 htmlFor="email"
                 className={`
-            absolute left-1 text-gray-500 text-sm transition-all
-            ${email ? "-top-2 text-sm" : "top-3.5 text-base"}
-            peer-focus:-top-2 peer-focus:text-sm select-none
-          `}>
+                  absolute left-1 text-gray-500 transition-all 
+                  ${email ? "-top-2 text-sm" : "top-3.5 text-base"} 
+                  peer-focus:-top-2 peer-focus:text-sm select-none
+                `}
+              >
                 Email address
               </label>
             </div>
 
             {/* Password */}
             <div className="relative">
-              <div className="flex items-center w-full border-b-2 focus-within:border-blue-500 border-gray-300">
+              <div className="flex items-center w-full border-b-2 focus-within:border-green-500 border-gray-300">
                 <input
                 type={ seePassword ? "text" : "password" }
                 name="password"
+                id="password"
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 placeholder="Password"
@@ -88,17 +92,16 @@ const Login = () => {
               <label
                 htmlFor="password"
                 className={`
-            absolute left-1 text-gray-500 text-sm transition-all
-            ${password ? "-top-2 text-sm" : "top-3.5 text-base"}
-            peer-focus:-top-2 peer-focus:text-sm select-none
-          `}>
+                  absolute left-1 text-gray-500 transition-all 
+                  ${password ? "-top-2 text-sm" : "top-3.5 text-base"} 
+                  peer-focus:-top-2 peer-focus:text-sm select-none`}>
                 Password
               </label>
             </div>
 
             {/* Options */}
             <div className="flex items-center justify-between text-sm">
-              <a href="#" className="text-blue-600 hover:underline">
+              <a href="#" className="text-green-600 hover:underline">
                 Forgot password?
               </a>
             </div>
@@ -106,7 +109,7 @@ const Login = () => {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition duration-300 shadow-lg"
+              className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition duration-300 shadow-lg"
             >
               Sign In
             </button>
@@ -121,10 +124,10 @@ const Login = () => {
 
           {/* Social Logins */}
           <div className="flex flex-col gap-4">
-            <button className="group h-12 px-6 border-2 border-gray-300 rounded-xl transition duration-300 hover:border-blue-400 focus:bg-blue-50 active:bg-blue-100">
+            <button className="group h-12 px-6 border-2 border-gray-300 rounded-xl transition duration-300 hover:border-green-700 focus:bg-blue-50 active:bg-blue-100">
                 <div class="relative flex items-center space-x-4 justify-center">
                     <img src="https://www.svgrepo.com/show/475656/google-color.svg" className="absolute left-0 w-5" alt="google logo" />
-                    <span className="block w-max font-semibold tracking-wide text-black text-sm transition duration-300 group-hover:text-blue-600 sm:text-base">
+                    <span className="block w-max font-semibold tracking-wide text-black text-sm transition duration-300 group-hover:text-green-700 sm:text-base">
                         Continue with Google
                     </span>
                 </div>
@@ -134,9 +137,9 @@ const Login = () => {
           {/* Sign Up Link */}
           <p className="text-center text-sm text-gray-600 mt-6">
             Don’t have an account?{" "}
-            <a href="#" className="text-blue-600 hover:underline">
+            <NavLink to={'/signup'} className="text-green-700 hover:underline">
               Sign up
-            </a>
+            </NavLink>
           </p>
         </div>
       </div>
