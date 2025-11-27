@@ -1,37 +1,56 @@
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import { TbEye, TbEyeClosed } from "react-icons/tb";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
+import { AuthContext } from "../../Context/AuthContext";
 
 const Login = () => {
+    const { googleSignIn } = use(AuthContext);
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [seePassword, setSeePassword] = useState(false);
+
+    const navigate = useNavigate();
+
+
+    const handleGoogleSignIn = () => {
+      googleSignIn()
+      .then(result => {
+        console.log(result.user);
+        navigate('/');
+      })
+      .catch(error => {
+        console.log(error);
+      })
+    }
+
+
+
   return (
     <div className="min-h-screen flex items-center justify-center px-6 py-12 bg-gray-100 font-sans">
       <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 bg-white shadow-2xl rounded-3xl overflow-hidden">
 
         {/* Side Shoe Image */}
-<div className="hidden md:flex flex-col justify-between p-10 relative 
-    bg-gradient-to-b from-[#0f3d21] via-[#165c2c] to-[#0f3d21] text-white overflow-hidden">
+    <div className="hidden md:flex flex-col justify-between p-10 relative 
+        bg-gradient-to-b from-[#0f3d21] via-[#165c2c] to-[#0f3d21] text-white overflow-hidden">
 
-  {/* Soft spotlight effect */}
-  <div className="absolute inset-0 bg-gradient-to-br from-green-400/10 via-transparent to-transparent pointer-events-none"></div>
+      {/* Soft spotlight effect */}
+      <div className="absolute inset-0 bg-gradient-to-br from-green-400/10 via-transparent to-transparent pointer-events-none"></div>
 
-  {/* Decorative glow circle */}
-  <div className="absolute -top-20 -right-20 w-72 h-72 bg-green-600/20 rounded-full blur-3xl"></div>
-  <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-green-700/20 rounded-full blur-3xl"></div>
+      {/* Decorative glow circle */}
+      <div className="absolute -top-20 -right-20 w-72 h-72 bg-green-600/20 rounded-full blur-3xl"></div>
+      <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-green-700/20 rounded-full blur-3xl"></div>
 
-  {/* Branding */}
-  <div className="relative z-10">
-    <h1 className="text-5xl font-extrabold tracking-tight">
-      <span className="text-green-500">Green</span>Nest
-    </h1>
+      {/* Branding */}
+      <div className="relative z-10">
+        <h1 className="text-5xl font-extrabold tracking-tight">
+          <span className="text-green-500">Green</span>Nest
+        </h1>
 
-    <p className="text-green-100 mt-4 text-lg leading-relaxed max-w-sm">
-      Nurture nature inside your home with beautiful indoor plants, curated for a fresh & calming lifestyle.
-    </p>
-  </div>
+        <p className="text-green-100 mt-4 text-lg leading-relaxed max-w-sm">
+          Nurture nature inside your home with beautiful indoor plants, curated for a fresh & calming lifestyle.
+        </p>
+      </div>
 
   {/* Illustration */}
   <div className="relative z-10 flex justify-center mt-10">
@@ -124,11 +143,11 @@ const Login = () => {
 
           {/* Social Logins */}
           <div className="flex flex-col gap-4">
-            <button className="group h-12 px-6 border-2 border-gray-300 rounded-xl transition duration-300 hover:border-green-700 focus:bg-blue-50 active:bg-blue-100">
-                <div class="relative flex items-center space-x-4 justify-center">
+            <button onClick={handleGoogleSignIn} className="group h-12 px-6 border-2 border-gray-300 rounded-xl transition duration-300 hover:border-green-700 focus:bg-blue-50 active:bg-blue-100">
+                <div className="relative flex items-center space-x-4 justify-center">
                     <img src="https://www.svgrepo.com/show/475656/google-color.svg" className="absolute left-0 w-5" alt="google logo" />
                     <span className="block w-max font-semibold tracking-wide text-black text-sm transition duration-300 group-hover:text-green-700 sm:text-base">
-                        Continue with Google
+                        Log in with Google
                     </span>
                 </div>
             </button>

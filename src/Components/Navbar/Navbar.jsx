@@ -31,12 +31,12 @@ const Navbar = () => {
             {/* Desktop Menu Items */}
             <div className="hidden lg:block sm:ml-6">
               <div className="flex space-x-4">
-                <NavLink to={'/'} className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
+                <NavLink to={'/'} className="text-gray-900 select-none hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
                   Home
                 </NavLink>
 
                 <div className="relative group">
-                    <button className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium flex items-center">
+                    <button className="text-gray-900 select-none hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium flex items-center">
                         Products
                         <svg
                         className="ml-1 h-5 w-5"
@@ -102,10 +102,10 @@ const Navbar = () => {
                     </div>
 
 
-                <a href="#" className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
+                <a href="#" className="text-gray-900 select-none hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
                   Plants
                 </a>
-                <a href="#" className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
+                <a href="#" className="text-gray-900 select-none hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
                   My Profile
                 </a>
               </div>
@@ -115,12 +115,12 @@ const Navbar = () => {
           {/* Right Side */}
           <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
             <div className="hidden sm:flex sm:mr-3 lg-mr-0 sm:items-center">
-              <NavLink to={'/login'} className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
+              <NavLink to={'/login'} draggable='false' className="text-gray-900 hover:bg-gray-100 px-3 py-2 select-none rounded-md text-sm font-medium">
                 Login
               </NavLink>
               <NavLink
-                to={'/signup'}
-                className="ml-4 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm font-medium"
+                to={'/signup'} draggable='false'
+                className="ml-4 bg-green-600 hover:bg-green-700 select-none text-white px-4 py-2 rounded-md text-sm font-medium"
               >
                 Sign Up
               </NavLink>
@@ -155,14 +155,14 @@ const Navbar = () => {
       {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden px-2 pt-2 pb-3 space-y-1" id="mobile-menu">
-          <NavLink to={'/'} className="bg-gray-100 text-gray-900 block px-3 py-2 rounded-md text-base font-medium">
+          <NavLink to={'/'} className="bg-gray-100 select-none text-gray-900 block px-3 py-2 rounded-md text-base font-medium">
             Home
           </NavLink>
 
           {/* Mobile Products Dropdown */}
           <div className="relative">
             <button
-              className="w-full text-left text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-base font-medium flex items-center justify-between"
+              className="w-full text-left text-gray-900 select-none hover:bg-gray-100 px-3 py-2 rounded-md text-base font-medium flex items-center justify-between"
               onClick={() => setMobileDropdownOpen(!mobileDropdownOpen)}
             >
               Products
@@ -181,27 +181,27 @@ const Navbar = () => {
                 <div className="border-l-2 border-green-500 pl-2 mb-4">
                     <h4 className="font-medium text-gray-900 mb-2">Indoor Trees</h4>
                     <ul className="space-y-2">
-                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Fiddle Leaf Fig</a></li>
-                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Rubber Plant</a></li>
-                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Money Tree</a></li>
+                    <li><a href="#" className="text-gray-600 select-none hover:text-green-600 block">Fiddle Leaf Fig</a></li>
+                    <li><a href="#" className="text-gray-600 select-none hover:text-green-600 block">Rubber Plant</a></li>
+                    <li><a href="#" className="text-gray-600 select-none hover:text-green-600 block">Money Tree</a></li>
                     </ul>
                 </div>
 
                 <div className="border-l-2 border-green-500 pl-2 mb-4">
                     <h4 className="font-medium text-gray-900 mb-2">Outdoor Trees</h4>
                     <ul className="space-y-2">
-                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Olive Tree</a></li>
-                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Maple Tree</a></li>
-                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Citrus Tree</a></li>
+                    <li><a href="#" className="text-gray-600 select-none hover:text-green-600 block">Olive Tree</a></li>
+                    <li><a href="#" className="text-gray-600 select-none hover:text-green-600 block">Maple Tree</a></li>
+                    <li><a href="#" className="text-gray-600 select-none hover:text-green-600 block">Citrus Tree</a></li>
                     </ul>
                 </div>
 
                 <div className="border-l-2 border-green-500 pl-2">
                     <h4 className="font-medium text-gray-900 mb-2">Featured Trees</h4>
                     <ul className="space-y-2">
-                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Bonsai Collection</a></li>
-                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Evergreen Selection</a></li>
-                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Exotic Trees</a></li>
+                    <li><a href="#" className="text-gray-600 select-none hover:text-green-600 block">Bonsai Collection</a></li>
+                    <li><a href="#" className="text-gray-600 select-none hover:text-green-600 block">Evergreen Selection</a></li>
+                    <li><a href="#" className="text-gray-600 select-none hover:text-green-600 block">Exotic Trees</a></li>
                     </ul>
                 </div>
                 </div>
