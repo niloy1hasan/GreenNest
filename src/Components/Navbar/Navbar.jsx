@@ -1,0 +1,242 @@
+import React, { useState } from "react";
+import { NavLink } from "react-router";
+
+const Navbar = () => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
+
+  return (
+    <nav className="bg-white shadow-lg">
+      <div className="max-w-[1700px] mx-auto px-2 sm:px-6 lg:px-8">
+        <div className="relative flex items-center justify-between h-16">
+
+          <div className="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
+            <div className="flex-shrink-0 flex items-center">
+              
+            {/* logo */}
+              <NavLink to={'/'} className="flex items-center gap-3 select-none group cursor-pointer">
+                <img
+                className="block h-8 w-auto text-green-600 transition-transform duration-300 ease-in-out group-hover:rotate-12 group-hover:scale-110"
+                src="https://tailwindflex.com/images/logo.svg"
+                alt="Logo"
+                aria-hidden="true"
+                />
+
+                <span className="text-2xl font-extrabold tracking-tight transition-colors duration-300 ease-in-out group-hover:text-green-500">
+                    Green<span className="text-green-700 group-hover:text-green-800">Nest</span>
+                </span>
+               </NavLink>
+            </div>
+
+            {/* Desktop Menu Items */}
+            <div className="hidden lg:block sm:ml-6">
+              <div className="flex space-x-4">
+                <NavLink to={'/'} className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
+                  Home
+                </NavLink>
+
+                <div className="relative group">
+                    <button className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium flex items-center">
+                        Products
+                        <svg
+                        className="ml-1 h-5 w-5"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        >
+                        <path
+                            fillRule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clipRule="evenodd"
+                        />
+                        </svg>
+                    </button>
+
+                    {/* Mega Menu */}
+                    <div className="absolute left-0 mt-2 w-screen max-w-3xl bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 transform -translate-x-1/4">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-6">
+                        {/* Indoor Trees */}
+                        <div>
+                            <h3 className="text-lg font-semibold text-gray-900 mb-4">Indoor Trees</h3>
+                            <ul className="space-y-3">
+                            <li><a href="#" className="text-gray-600 hover:text-green-600">Fiddle Leaf Fig</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-green-600">Rubber Plant</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-green-600">Money Tree</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-green-600">Snake Plant</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-green-600">Peace Lily</a></li>
+                            </ul>
+                        </div>
+
+                        {/* Outdoor Trees */}
+                        <div>
+                            <h3 className="text-lg font-semibold text-gray-900 mb-4">Outdoor Trees</h3>
+                            <ul className="space-y-3">
+                            <li><a href="#" className="text-gray-600 hover:text-green-600">Olive Tree</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-green-600">Maple Tree</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-green-600">Citrus Tree</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-green-600">Cherry Blossom</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-green-600">Oak Tree</a></li>
+                            </ul>
+                        </div>
+
+                        {/* Featured Trees */}
+                        <div>
+                            <h3 className="text-lg font-semibold text-gray-900 mb-4">Featured Trees</h3>
+                            <div className="bg-gray-100 p-4 rounded-lg">
+                            <img
+                                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=2065&auto=format&fit=crop"
+                                alt="Featured Tree"
+                                className="rounded-lg mb-3"
+                            />
+                            <h4 className="font-medium text-gray-900">Bonsai Collection</h4>
+                            <p className="text-sm text-gray-600 mb-2">
+                                Discover our hand-picked bonsai trees for home or office décor.
+                            </p>
+                            <a href="#" className="text-green-600 hover:text-green-800 text-sm font-medium">
+                                Learn more →
+                            </a>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+
+
+                <a href="#" className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
+                  Plants
+                </a>
+                <a href="#" className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
+                  My Profile
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Side */}
+          <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+            <div className="hidden sm:flex sm:mr-3 lg-mr-0 sm:items-center">
+              <a href="#" className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
+                Login
+              </a>
+              <a
+                href="#"
+                className="ml-4 bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700"
+              >
+                Sign Up
+              </a>
+            </div>
+
+            {/* Mobile Button */}
+            <div className="lg:hidden">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-expanded={mobileMenuOpen}
+                className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100"
+              >
+                <span className="sr-only">menu</span>
+                <svg
+                  className="block h-6 w-6"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden px-2 pt-2 pb-3 space-y-1" id="mobile-menu">
+          <NavLink to={'/'} className="bg-gray-100 text-gray-900 block px-3 py-2 rounded-md text-base font-medium">
+            Home
+          </NavLink>
+
+          {/* Mobile Products Dropdown */}
+          <div className="relative">
+            <button
+              className="w-full text-left text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-base font-medium flex items-center justify-between"
+              onClick={() => setMobileDropdownOpen(!mobileDropdownOpen)}
+            >
+              Products
+              <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  fillRule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </button>
+
+            {mobileDropdownOpen && (
+              <div className="px-4 py-2">
+                {/* Trees Category */}
+                <div className="border-l-2 border-green-500 pl-2 mb-4">
+                    <h4 className="font-medium text-gray-900 mb-2">Indoor Trees</h4>
+                    <ul className="space-y-2">
+                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Fiddle Leaf Fig</a></li>
+                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Rubber Plant</a></li>
+                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Money Tree</a></li>
+                    </ul>
+                </div>
+
+                <div className="border-l-2 border-green-500 pl-2 mb-4">
+                    <h4 className="font-medium text-gray-900 mb-2">Outdoor Trees</h4>
+                    <ul className="space-y-2">
+                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Olive Tree</a></li>
+                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Maple Tree</a></li>
+                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Citrus Tree</a></li>
+                    </ul>
+                </div>
+
+                <div className="border-l-2 border-green-500 pl-2">
+                    <h4 className="font-medium text-gray-900 mb-2">Featured Trees</h4>
+                    <ul className="space-y-2">
+                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Bonsai Collection</a></li>
+                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Evergreen Selection</a></li>
+                    <li><a href="#" className="text-gray-600 hover:text-green-600 block">Exotic Trees</a></li>
+                    </ul>
+                </div>
+                </div>
+
+            )}
+          </div>
+
+          <a href="#" className="text-gray-900 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium">
+            Plants
+          </a>
+
+          <a href="#" className="text-gray-900 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium">
+            My Profile
+          </a>
+
+          <div className="pt-4 pb-3 border-t border-gray-200">
+            <div className="flex items-center px-3 space-y-2 flex-col">
+              <a
+                href="#"
+                className="block w-full text-center text-gray-900 bg-gray-100 px-3 py-2 rounded-md text-base font-medium"
+              >
+                Login
+              </a>
+              <a
+                href="#"
+                className="block w-full text-center bg-indigo-600 text-white px-3 py-2 rounded-md text-base font-medium"
+              >
+                Sign Up
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+};
+
+export default Navbar;
