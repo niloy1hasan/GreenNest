@@ -6,7 +6,7 @@ const Navbar = () => {
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
 
   return (
-    <nav className="bg-white shadow-lg">
+    <nav className="bg-white shadow-lg sticky top-0 z-50">
       <div className="max-w-[1700px] mx-auto px-2 sm:px-6 lg:px-8">
         <div className="relative flex items-center justify-between h-16">
 
@@ -115,9 +115,9 @@ const Navbar = () => {
           {/* Right Side */}
           <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
             <div className="hidden sm:flex sm:mr-3 lg-mr-0 sm:items-center">
-              <a href="#" className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
+              <NavLink to={'/login'} className="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
                 Login
-              </a>
+              </NavLink>
               <a
                 href="#"
                 className="ml-4 bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700"

@@ -8,7 +8,6 @@ const Root = () => {
         <>
         <Navbar></Navbar>
         <Outlet />
-        <Footer></Footer>
         </>
     );
 };
