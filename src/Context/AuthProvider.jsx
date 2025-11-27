@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { onAuthStateChanged, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from 'firebase/auth';
 import { auth } from '../Firebase/Firebase.config';
 import { AuthContext } from './AuthContext';
 
@@ -12,6 +12,11 @@ const AuthProvider = ({children}) => {
     const googleSignIn = () => {
         return signInWithPopup(auth, googleProvider);
       }
+
+    const logoutUser = () => {
+        setLoading(true);
+        return signOut(auth)
+    }
 
     useEffect(()=>{
         const unsubscribe = onAuthStateChanged(auth, (currentUser)=>{
@@ -30,6 +35,7 @@ const AuthProvider = ({children}) => {
         setUser,
         loading,
         googleSignIn,
+        logoutUser,
     };
 
 

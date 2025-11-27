@@ -1,9 +1,28 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router";
+import React, { use, useRef, useState } from "react";
+import { NavLink, useNavigate } from "react-router";
+import { AuthContext } from "../../Context/AuthContext";
+import { IoIosHelpCircleOutline, IoIosLogOut } from "react-icons/io";
+import { IoSettingsOutline } from "react-icons/io5";
+import { CiUser } from "react-icons/ci";
+import { BsFillQuestionCircleFill } from "react-icons/bs";
 
 const Navbar = () => {
+  const { user, logoutUser } = use(AuthContext);
+  const logoutRef = useRef(null);
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
+
+  const handleLogout = () => {
+    logoutUser()
+      .then(() => {
+        logoutRef.current.checked = false;
+        navigate('/login');
+      })
+      .catch((error) => {
+        console.error("Error logging out:", error);
+      });
+  }
 
   return (
     <nav className="bg-white shadow-lg sticky top-0 z-50">
@@ -114,7 +133,9 @@ const Navbar = () => {
 
           {/* Right Side */}
           <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-            <div className="hidden sm:flex sm:mr-3 lg-mr-0 sm:items-center">
+            {
+              !user ? (
+                <div className="hidden sm:flex sm:mr-3 lg-mr-0 sm:items-center">
               <NavLink to={'/login'} draggable='false' className="text-gray-900 hover:bg-gray-100 px-3 py-2 select-none rounded-md text-sm font-medium">
                 Login
               </NavLink>
@@ -125,6 +146,42 @@ const Navbar = () => {
                 Sign Up
               </NavLink>
             </div>
+              ) : (
+                <div className="dropdown dropdown-end">
+      <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
+        <div className="w-16 rounded-full border border-green-900 p-0.5">
+          <img
+            alt={user.displayName || 'User Avatar'}
+            src={user.photoURL || '../../assets/profile-picture.png'}
+            className="rounded-full w-16" />
+        </div>
+      </div>
+      <div>
+        <ul
+        tabIndex="-1"
+        className="menu border text border-black menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-auto p-2 shadow">
+        
+        <div className="flex gap-2.5 w-max items-center">
+          <img src={user.photoURL} className="rounded-full h-10 w-10" alt="" />
+          <div className="flex flex-col pr-2">
+            <span className="font-medium select-none">{user.displayName || 'User'}</span>
+            <span className="select-none text-[12px] text-gray-500">{user.email || 'example@gmail.com'}</span>
+          </div>
+        </div>
+        <div className="my-2 h-px bg-zinc-200 dark:bg-zinc-200" />
+
+        <li>
+          <a><CiUser size={18} /> Profile</a>
+        </li>
+        <li><a><IoSettingsOutline size={18} /> Settings</a></li>
+        <div className="my-2 h-px bg-zinc-200 dark:bg-zinc-200" />
+        <li><a><IoIosHelpCircleOutline size={18} /> Help &amp; Support</a></li>
+        <li onClick={()=> {logoutRef.current.checked = 'true'; }}><a><IoIosLogOut size={18} /> Logout</a></li>
+      </ul>
+      </div>
+    </div>
+              )
+            }
 
             {/* Mobile Button */}
             <div className="lg:hidden">
@@ -235,6 +292,19 @@ const Navbar = () => {
           </div>
         </div>
       )}
+
+
+      <input ref={logoutRef} type="checkbox" id="logout_modal" className="modal-toggle" />
+      <div className="modal" role="dialog">
+        <div className="modal-box">
+          <h3 className="text-lg font-bold flex gap-1.5 items-center"><BsFillQuestionCircleFill size={24} /> Confirm Logout</h3>
+          <p className="py-4">Are you sure you want to logout? You will need to sign in again to access your account.</p>
+          <div className="modal-action">
+            <label htmlFor="logout_modal" className="btn">Stay Logged in</label>
+            <label onClick={handleLogout} className="btn btn-error bg-red-600 hover:bg-red-700 text-white">Logout</label>
+          </div>
+        </div>
+      </div>
     </nav>
   );
 };
