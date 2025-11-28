@@ -1,29 +1,149 @@
-import React, { use, useState } from "react";
+import React, { use, useRef, useState } from "react";
 import { TbEye, TbEyeClosed } from "react-icons/tb";
-import { NavLink, useNavigate } from "react-router";
+import { NavLink, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../Context/AuthContext";
+import { Flip, toast, ToastContainer } from "react-toastify";
 
 const Login = () => {
-    const { googleSignIn } = use(AuthContext);
+    const { googleSignIn, signInUser, forgotPassword } = use(AuthContext);
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [seePassword, setSeePassword] = useState(false);
+    const [isEmailSend, setIsEmailSend] = useState(false);
 
     const navigate = useNavigate();
+    const location = useLocation();
 
+    const formRef = useRef(null);
+
+    const forgotPasswordModal = useRef(null);
 
     const handleGoogleSignIn = () => {
       googleSignIn()
       .then(result => {
         console.log(result.user);
-        navigate('/');
+        navigate(location.state?.from?.pathname || '/');
       })
       .catch(error => {
         console.log(error);
+        toast.error("Something is wrong. try again!", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+        transition: Flip,
+        });
+      return;
       })
     }
 
+    const handleLogin = (e) => {
+      e.preventDefault();
+
+      if(!email || !password){
+        alert("Please fill in all fields");
+        return;
+      }
+
+      const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+    if(!passwordPattern.test(password)){
+      toast.error("Password isn't valid. try again!", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+        transition: Flip,
+        });
+      return;
+    }
+
+    e.target.loginBtn.disabled = true;
+    e.target.loginBtn.innerText = "Logging in...";
+    
+    signInUser(email, password)
+    .then(result => {
+      const loggedInUser = result.user;
+      console.log(loggedInUser);
+
+      navigate(location.state?.from?.pathname || '/');
+      e.target.reset();
+    })
+    .catch(error => {
+      console.log(error);
+      toast.error("Something is wrong. try again!", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+        transition: Flip,
+        });
+      return;
+    })
+    .finally (()=>{
+      e.target.loginBtn.disabled = false;
+      e.target.loginBtn.innerText = "Log In";
+    })
+    };
+
+
+    const handleForgotPassword = () => {
+      setIsEmailSend(false);
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        toast.warn("Please enter your email address to reset password.", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+        transition: Flip,
+        });
+        return;
+      }
+
+      forgotPasswordModal.current.showModal();
+
+      forgotPassword(email)
+      .then(() => {
+        setIsEmailSend(true);
+      })
+      .catch(error => {
+        console.log(error);
+        toast.error("Something is wrong. try again!", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+        transition: Flip,
+        });
+      return;
+      })
+      .finally(() => {
+          setEmail("");     
+          setPassword("");
+          setSeePassword(false);
+        formRef.current.reset();
+      });
+    }
 
 
   return (
@@ -70,7 +190,7 @@ const Login = () => {
             <span className="text-green-700">Log in</span> to your account
           </h2>
 
-          <form className="space-y-6">
+          <form ref={formRef} onSubmit={handleLogin} className="space-y-6">
             {/* Email */}
             <div className="relative">
               <input
@@ -120,7 +240,7 @@ const Login = () => {
 
             {/* Options */}
             <div className="flex items-center justify-between text-sm">
-              <a href="#" className="text-green-600 hover:underline">
+              <a onClick={handleForgotPassword} className="text-green-600 cursor-pointer select-none hover:underline">
                 Forgot password?
               </a>
             </div>
@@ -128,9 +248,10 @@ const Login = () => {
             {/* Submit Button */}
             <button
               type="submit"
+              name="loginBtn"
               className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition duration-300 shadow-lg"
             >
-              Sign In
+              Log In
             </button>
           </form>
 
@@ -162,6 +283,44 @@ const Login = () => {
           </p>
         </div>
       </div>
+
+<dialog ref={forgotPasswordModal} className="modal">
+  <div className="modal-box space-y-4">
+    
+    {/* Title */}
+    <h3 className="font-bold text-xl text-gray-800">
+      {isEmailSend ? "Email Sent" : "Please Wait"}
+    </h3>
+
+    {/* Message */}
+    {isEmailSend ? (
+      <p className="text-gray-600 leading-relaxed">
+        We’ve sent a password reset link to your email.<br/>
+        Please check your inbox to continue resetting your password.
+      </p>
+    ) : (
+      <div className="flex flex-col justify-center items-center py-3">
+        <span className="loading loading-spinner w-12 text-green-600 loading-xl"></span>        
+
+        <p className="mt-4 text-sm text-gray-500">
+          Sending reset email…
+        </p>
+      </div>
+    )}
+
+    {/* Footer Button */}
+    <div className="modal-action">
+      <form method="dialog">
+        <button className="btn btn-success bg-green-600 text-white px-6">
+          {isEmailSend ? "Done" : "Close"}
+        </button>
+      </form>
+    </div>
+
+  </div>
+</dialog>
+<ToastContainer></ToastContainer>
+
     </div>
   );
 }

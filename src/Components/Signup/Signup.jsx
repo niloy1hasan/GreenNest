@@ -2,9 +2,11 @@ import React, { use, useState } from "react";
 import { TbEye, TbEyeClosed } from "react-icons/tb";
 import { NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../../Context/AuthContext";
+import { updateProfile } from "firebase/auth";
+import { Flip, toast, ToastContainer } from "react-toastify";
 
 const Signup = () => {
-  const { googleSignIn } = use(AuthContext);
+  const { googleSignIn , createUser, setUser } = use(AuthContext);
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
@@ -21,9 +23,106 @@ const Signup = () => {
     })
     .catch(error => {
       console.log(error);
+      toast.error("Something is wrong. try again!", {
+              position: "top-right",
+              autoClose: 5000,
+              hideProgressBar: false,
+              closeOnClick: false,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: "colored",
+              transition: Flip,
+              });
+            return;
     })
   };
 
+  const handleSignup = (e) => {
+    e.preventDefault();
+    
+    if(!name || !photo || !email || !password){
+      alert("Please fill in all fields");
+      return;
+    }
+
+
+    if(e.target.checkbox.checked === false){
+      toast.warn("Please accept the Terms and Conditions", {
+              position: "top-right",
+              autoClose: 5000,
+              hideProgressBar: false,
+              closeOnClick: false,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: "colored",
+              transition: Flip,
+              });
+      return;
+    }
+
+    const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+    if(!passwordPattern.test(password)){
+      alert("Password must be at least 6 characters long and contain at least one uppercase and one lowercase letter.");
+      return;
+    }
+
+
+    e.target.signupBtn.disabled = true;
+    e.target.signupBtn.innerText = "Creating Account...";
+
+    createUser(email, password)
+    .then(result => {
+      const createdUser = result.user;
+      console.log(createdUser);
+
+      const profile = {
+        displayName: name,
+        photoURL: photo
+      }
+
+      updateProfile(createdUser, profile)
+      .then(() => {
+        setUser({...createdUser, displayName: name, photoURL: photo});
+      }).catch((error) => {
+        console.log("Error updating user profile:", error);
+        toast.error("Something is wrong. try again!", {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: false,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "colored",
+                transition: Flip,
+                });
+              return;
+      });
+
+      navigate('/');
+      e.target.reset();
+    })
+    .catch(error => {
+      console.log(error);
+      e.target.signupBtn.disabled = false;
+      e.target.signupBtn.innerText = "Sign up";
+      toast.error("Something is wrong. try again!", {
+              position: "top-right",
+              autoClose: 5000,
+              hideProgressBar: false,
+              closeOnClick: false,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: "colored",
+              transition: Flip,
+              });
+            return;
+    });
+  };
+  
   return (
     <div className="min-h-screen flex items-center justify-center px-6 py-12 bg-gray-100 font-sans">
       <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 bg-white shadow-2xl rounded-3xl overflow-hidden">
@@ -60,7 +159,7 @@ const Signup = () => {
             <span className="text-green-700">Sign up</span> to create your account
           </h2>
 
-          <form className="space-y-6">
+          <form onSubmit={handleSignup} className="space-y-6">
 
             {/* Name */}
             <div className="relative">
@@ -163,13 +262,14 @@ const Signup = () => {
             </div>
 
             <div className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="checkbox checked:bg-green-600 border border-green-600 text-white h-5 rounded-full w-5"/>
-                <span className="text-gray-600">accepts our <a className="text-green-600 hover:underline">Terms and Conditions</a></span>
+              <input type="checkbox" name="checkbox" className="checkbox checked:bg-green-600 border border-green-600 text-white h-5 rounded-full w-5"/>
+                <span className="text-gray-600">accept our <a className="text-green-600 hover:underline">Terms and Conditions</a></span>
             </div>
 
             {/* Submit Button */}
             <button
               type="submit"
+              name="signupBtn"
               className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition duration-300 shadow-lg"
             >
               Sign up
@@ -186,7 +286,7 @@ const Signup = () => {
           {/* Social Logins */}
           <div className="flex flex-col gap-4">
             <button onClick={handleGoogleSignIn} className="group h-12 px-6 border-2 border-gray-300 rounded-xl transition duration-300 hover:border-green-700 focus:bg-blue-50 active:bg-blue-100">
-                <div class="relative flex items-center space-x-4 justify-center">
+                <div className="relative flex items-center space-x-4 justify-center">
                     <img src="https://www.svgrepo.com/show/475656/google-color.svg" className="absolute left-0 w-5" alt="google logo" />
                     <span className="block w-max font-semibold tracking-wide text-black text-sm transition duration-300 group-hover:text-green-700 sm:text-base">
                         Signup with Google
@@ -204,6 +304,7 @@ const Signup = () => {
           </p>
         </div>
       </div>
+      <ToastContainer></ToastContainer>
     </div>
   );
 };

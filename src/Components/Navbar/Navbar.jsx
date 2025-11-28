@@ -8,6 +8,7 @@ import { BsFillQuestionCircleFill } from "react-icons/bs";
 
 const Navbar = () => {
   const { user, logoutUser } = use(AuthContext);
+  console.log(user);
   const logoutRef = useRef(null);
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -151,8 +152,8 @@ const Navbar = () => {
       <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
         <div className="w-16 rounded-full border border-green-900 p-0.5">
           <img
-            alt={user.displayName || 'User Avatar'}
-            src={user.photoURL || '../../assets/profile-picture.png'}
+            alt={user?.displayName || 'User Avatar'}
+            src={user?.photoURL || "src/assets/profile-picture.png"}
             className="rounded-full w-16" />
         </div>
       </div>
@@ -162,16 +163,16 @@ const Navbar = () => {
         className="menu border text border-black menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-auto p-2 shadow">
         
         <div className="flex gap-2.5 w-max items-center">
-          <img src={user.photoURL} className="rounded-full h-10 w-10" alt="" />
+          <img src={user?.photoURL || "src/assets/profile-picture.png"} className="rounded-full h-10 w-10" alt="" />
           <div className="flex flex-col pr-2">
-            <span className="font-medium select-none">{user.displayName || 'User'}</span>
+            <span className="font-medium select-none">{user.displayName || 'user'}</span>
             <span className="select-none text-[12px] text-gray-500">{user.email || 'example@gmail.com'}</span>
           </div>
         </div>
         <div className="my-2 h-px bg-zinc-200 dark:bg-zinc-200" />
 
         <li>
-          <a><CiUser size={18} /> Profile</a>
+          <a><CiUser size={18} /> My Profile</a>
         </li>
         <li><a><IoSettingsOutline size={18} /> Settings</a></li>
         <div className="my-2 h-px bg-zinc-200 dark:bg-zinc-200" />
