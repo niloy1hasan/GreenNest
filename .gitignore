@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 
 Firebase
+.env
+firebase.json

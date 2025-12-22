@@ -104,7 +104,7 @@ const Navbar = () => {
                             <h3 className="text-lg font-semibold text-gray-900 mb-4">Featured Trees</h3>
                             <div className="bg-gray-100 p-4 rounded-lg">
                             <img
-                                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=2065&auto=format&fit=crop"
+                                src="https://images.unsplash.com/photo-1642797577044-d3914f648180?q=80&w=390&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                                 alt="Featured Tree"
                                 className="rounded-lg mb-3"
                             />
@@ -122,12 +122,12 @@ const Navbar = () => {
                     </div>
 
 
-                <a href="#" className="text-gray-900 select-none hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
+                <NavLink to={'/plants'} className="text-gray-900 select-none hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
                   Plants
-                </a>
-                <a href="#" className="text-gray-900 select-none hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
+                </NavLink>
+                <NavLink to={'/my-profile'} className="text-gray-900 select-none hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">
                   My Profile
-                </a>
+                </NavLink>
               </div>
             </div>
           </div>
@@ -172,7 +172,7 @@ const Navbar = () => {
         <div className="my-2 h-px bg-zinc-200 dark:bg-zinc-200" />
 
         <li>
-          <a><CiUser size={18} /> My Profile</a>
+          <NavLink to={'/my-profile'}><CiUser size={18} /> My Profile</NavLink>
         </li>
         <li><a><IoSettingsOutline size={18} /> Settings</a></li>
         <div className="my-2 h-px bg-zinc-200 dark:bg-zinc-200" />
@@ -271,9 +271,9 @@ const Navbar = () => {
             Plants
           </a>
 
-          <a href="#" className="text-gray-900 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium">
+          <NavLink to={'/my-profile'} className="text-gray-900 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium">
             My Profile
-          </a>
+          </NavLink>
 
           <div className="pt-4 pb-3 border-t border-gray-200">
             <div className="flex items-center px-3 space-y-2 flex-col">

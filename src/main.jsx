@@ -8,6 +8,10 @@ import Home from './Components/Home/Home.jsx';
 import Login from './Components/Login/Login.jsx';
 import Signup from './Components/Signup/Signup.jsx';
 import AuthProvider from './Context/AuthProvider.jsx';
+import MyProfile from './Components/MyProfile/MyProfile.jsx';
+import PlantDetails from './Components/PlantDetails/PlantDetails.jsx';
+import AllPlants from './Components/AllPlants/AllPlants.jsx';
+import PrivateRoutes from './Routes/PrivateRoutes.jsx';
 
 
 const router = createBrowserRouter([
@@ -26,6 +30,24 @@ const router = createBrowserRouter([
       {
         path: '/signup',
         Component: Signup
+      },
+      {
+        path: '/my-profile',
+        element:
+        <PrivateRoutes>
+          <MyProfile></MyProfile>
+        </PrivateRoutes>
+      },
+      {
+        path: '/plant-details/:id',
+        element:
+        <PrivateRoutes>
+          <PlantDetails></PlantDetails>
+        </PrivateRoutes>
+      },
+      {
+        path: '/plants',
+        Component: AllPlants
       }
     ]
   },
