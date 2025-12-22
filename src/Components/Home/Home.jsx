@@ -4,6 +4,7 @@ import HeroSection from './HeroSection/HeroSection';
 import ExpertsSection from './ExpertsSection';
 import TopPlants from './TopPlants';
 import CareTips from './CareTips';
+import EcoDecorIdeas from './EcoDecorIdeas';
 
 const Home = () => {
     return (
@@ -13,6 +14,7 @@ const Home = () => {
             <TopPlants></TopPlants>
             <CareTips></CareTips>
             <ExpertsSection></ExpertsSection>
+            <EcoDecorIdeas></EcoDecorIdeas>
         </div>
 
         <Footer></Footer>

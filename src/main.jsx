@@ -12,6 +12,7 @@ import MyProfile from './Components/MyProfile/MyProfile.jsx';
 import PlantDetails from './Components/PlantDetails/PlantDetails.jsx';
 import AllPlants from './Components/AllPlants/AllPlants.jsx';
 import PrivateRoutes from './Routes/PrivateRoutes.jsx';
+import NotFound from './Components/NotFound/NotFound.jsx';
 
 
 const router = createBrowserRouter([
@@ -48,6 +49,10 @@ const router = createBrowserRouter([
       {
         path: '/plants',
         Component: AllPlants
+      },
+      {
+        path: '/*',
+        Component: NotFound
       }
     ]
   },
