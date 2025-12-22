@@ -1,0 +1,147 @@
+[
+  {
+    "plantId": 1,
+    "plantName": "Snake Plant Laurentii",
+    "category": "Air Purifier",
+    "price": 24.99,
+    "rating": 4.9,
+    "availableStock": 15,
+    "careLevel": "Easy",
+    "description": "The Snake Plant is an architectural marvel with upright, sword-like leaves. It is famous for its ability to filter indoor air and thrive on neglect.",
+    "image": "https://images.unsplash.com/photo-1602710055745-9adb4e5fe005?q=80&w=867&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "providerName": "UrbanGreen Studio"
+  },
+  {
+    "plantId": 2,
+    "plantName": "Monstera Deliciosa",
+    "category": "Tropical",
+    "price": 45.00,
+    "rating": 4.8,
+    "availableStock": 8,
+    "careLevel": "Moderate",
+    "description": "Also known as the Swiss Cheese Plant, this tropical beauty features large, glossy leaves with natural splits. Perfect for adding a jungle vibe.",
+    "image": "https://images.unsplash.com/photo-1614594895304-fe7116ac3b58?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "providerName": "Leaf & Loam"
+  },
+  {
+    "plantId": 3,
+    "plantName": "Fiddle Leaf Fig",
+    "category": "Statement Tree",
+    "price": 65.50,
+    "rating": 4.6,
+    "availableStock": 5,
+    "careLevel": "Advanced",
+    "description": "The 'It' plant of the design world. It features large, violin-shaped leaves and grows into a stunning indoor tree.",
+    "image": "https://images.unsplash.com/photo-1609142621730-db3293839541?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "providerName": "Botanical Haven"
+  },
+  {
+    "plantId": 4,
+    "plantName": "Pothos Marble Queen",
+    "category": "Trailing Vine",
+    "price": 18.00,
+    "rating": 4.9,
+    "availableStock": 22,
+    "careLevel": "Easy",
+    "description": "A fast-growing vine with variegated white and green leaves. Excellent for hanging baskets or climbing up a moss pole.",
+    "image": "https://plus.unsplash.com/premium_photo-1674237294437-01239c443bed?q=80&w=397&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "providerName": "UrbanGreen Studio"
+  },
+  {
+    "plantId": 5,
+    "plantName": "ZZ Plant",
+    "category": "Low Light",
+    "price": 29.99,
+    "rating": 5.0,
+    "availableStock": 12,
+    "careLevel": "Easy",
+    "description": "With its waxy, emerald green leaves, the ZZ plant is virtually indestructible and tolerates low light and drought exceptionally well.",
+    "image": "https://images.unsplash.com/photo-1632207691143-643e2a9a9361?q=80&w=800&auto=format&fit=crop",
+    "providerName": "Greenify"
+  },
+  {
+    "plantId": 6,
+    "plantName": "Peace Lily",
+    "category": "Flowering",
+    "price": 22.50,
+    "rating": 4.7,
+    "availableStock": 18,
+    "careLevel": "Moderate",
+    "description": "Elegant white blooms rise above dark green foliage. It communicates its water needs by drooping slightly when thirsty.",
+    "image": "https://images.unsplash.com/photo-1615835624373-a8a9b2468af1?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "providerName": "Leaf & Loam"
+  },
+
+  {
+    "plantId": 7,
+    "plantName": "Bird of Paradise",
+    "category": "Tropical",
+    "price": 85.00,
+    "rating": 4.8,
+    "availableStock": 6,
+    "careLevel": "Moderate",
+    "description": "A dramatic plant known for its large, crane-like flowers and banana-shaped leaves. It brings an instant exotic feel to any bright room.",
+    "image": "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?q=80&w=1000&auto=format&fit=crop",
+    "providerName": "Botanical Haven"
+  },
+  {
+    "plantId": 8,
+    "plantName": "Calathea Orbifolia",
+    "category": "Pet Friendly",
+    "price": 34.99,
+    "rating": 4.5,
+    "availableStock": 9,
+    "careLevel": "Advanced",
+    "description": "Highly sought after for its oversized silvery-green leaves with distinct stripes. It loves high humidity and indirect light.",
+    "image": "https://plus.unsplash.com/premium_photo-1680125268094-8d3339798a0c?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "providerName": "Leaf & Loam"
+  },
+  {
+    "plantId": 9,
+    "plantName": "String of Pearls",
+    "category": "Succulent",
+    "price": 15.50,
+    "rating": 4.4,
+    "availableStock": 25,
+    "careLevel": "Moderate",
+    "description": "A unique trailing succulent with pea-like beads. Perfect for hanging planters where its stems can cascade beautifully.",
+    "image": "https://images.unsplash.com/photo-1592150621744-aca64f48394a?q=80&w=1000&auto=format&fit=crop",
+    "providerName": "Greenify"
+  },
+  {
+    "plantId": 10,
+    "plantName": "Rubber Tree Tineke",
+    "category": "Statement Tree",
+    "price": 38.00,
+    "rating": 4.9,
+    "availableStock": 14,
+    "careLevel": "Moderate",
+    "description": "Featuring stunning cream and pink variegation on thick, waxy leaves, this Ficus is a colorful alternative to the standard green rubber plant.",
+    "image": "https://images.unsplash.com/photo-1598512752271-33f913a5af13?q=80&w=1000&auto=format&fit=crop",
+    "providerName": "UrbanGreen Studio"
+  },
+  {
+    "plantId": 11,
+    "plantName": "Spider Plant",
+    "category": "Air Purifier",
+    "price": 19.99,
+    "rating": 4.7,
+    "availableStock": 30,
+    "careLevel": "Easy",
+    "description": "Classic and hardy, the Spider Plant produces 'babies' on long stems. It is highly efficient at removing toxins from the air.",
+    "image": "https://images.unsplash.com/photo-1647631703145-01e8bf7cd149?q=80&w=465&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "providerName": "Greenify"
+  },
+  {
+    "plantId": 12,
+    "plantName": "Aloe Vera",
+    "category": "Succulent",
+    "price": 12.00,
+    "rating": 4.9,
+    "availableStock": 40,
+    "careLevel": "Easy",
+    "description": "A functional succulent known for its soothing medicinal gel. Requires very little water and plenty of bright sunlight.",
+    "image": "https://images.unsplash.com/photo-1644585949819-6531e66fd5a6?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "providerName": "Botanical Haven"
+  }
+]
