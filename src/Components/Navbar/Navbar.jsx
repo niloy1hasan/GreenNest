@@ -267,9 +267,9 @@ const Navbar = () => {
             )}
           </div>
 
-          <a href="#" className="text-gray-900 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium">
+          <NavLink to={'/plants'} className="text-gray-900 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium">
             Plants
-          </a>
+          </NavLink>
 
           <NavLink to={'/my-profile'} className="text-gray-900 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium">
             My Profile
@@ -277,18 +277,16 @@ const Navbar = () => {
 
           <div className="pt-4 pb-3 border-t border-gray-200">
             <div className="flex items-center px-3 space-y-2 flex-col">
-              <a
-                href="#"
+              <NavLink to={'/login'}
                 className="block w-full text-center text-gray-900 bg-gray-100 px-3 py-2 rounded-md text-base font-medium"
               >
                 Login
-              </a>
-              <a
-                href="#"
+              </NavLink>
+              <NavLink to={'/signup'}
                 className="block w-full text-center bg-indigo-600 text-white px-3 py-2 rounded-md text-base font-medium"
               >
                 Sign Up
-              </a>
+              </NavLink>
             </div>
           </div>
         </div>
